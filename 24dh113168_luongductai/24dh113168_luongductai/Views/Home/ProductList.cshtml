@@ -1,0 +1,5 @@
+@model IEnumerable<Product>
+@{ ViewBag.Title = "Danh sách sản phẩm"; }
+<h1 class="mb-4">Danh sách sản phẩm</h1>
+@using(Html.BeginForm("ProductList","Home",FormMethod.Get,new {@class="row g-2 mb-4"})){<div class="col-md-4">@Html.DropDownList("categoryId",(SelectList)ViewBag.Categories,"Tất cả danh mục",new {@class="form-select"})</div><div class="col-md-5"><input name="searchTerm" class="form-control" placeholder="Tên sản phẩm"/></div><div class="col-md-3"><button class="btn btn-dark w-100">Lọc sản phẩm</button></div>}
+<div class="row g-4">@foreach(var p in Model){<div class="col-6 col-md-4 col-lg-3"><div class="product-card"><a href="@Url.Action("ProductDetail",new{id=p.ProductId})"><img src="@p.ImageUrl" alt="@p.ProductName"/></a><div class="p-3"><small>@p.Category.CategoryName</small><h5>@Html.ActionLink(p.ProductName,"ProductDetail",new{id=p.ProductId},new {@class="product-title"})</h5><strong>@p.Price.ToString("N0") ₫</strong></div></div></div>}</div>

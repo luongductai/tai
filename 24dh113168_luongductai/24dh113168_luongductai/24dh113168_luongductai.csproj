@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration><Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6A0A96E7-4C3A-4A71-9A8D-25D230053001}</ProjectGuid><OutputType>Library</OutputType><RootNamespace>ThanhKhoi_25DH230053</RootNamespace><AssemblyName>ThanhKhoi_25DH230053</AssemblyName><TargetFrameworkVersion>v4.8</TargetFrameworkVersion><MvcBuildViews>false</MvcBuildViews>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' "><DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><Optimize>false</Optimize><OutputPath>bin\</OutputPath><DefineConstants>DEBUG;TRACE</DefineConstants><WarningLevel>4</WarningLevel></PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' "><DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\</OutputPath><DefineConstants>TRACE</DefineConstants><WarningLevel>4</WarningLevel></PropertyGroup>
+  <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Data"/><Reference Include="System.Data.Entity"/><Reference Include="System.Web"/><Reference Include="System.Web.Extensions"/><Reference Include="System.ComponentModel.DataAnnotations"/><Reference Include="System.Configuration"/>
+        <Reference Include="System.Web.Mvc"><HintPath>packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath></Reference>
+        <Reference Include="System.Web.Optimization"><HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath></Reference>
+        <Reference Include="System.Web.Razor"><HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath></Reference>
+        <Reference Include="System.Web.WebPages"><HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath></Reference>
+        <Reference Include="EntityFramework"><HintPath>packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath></Reference>
+        <Reference Include="EntityFramework.SqlServer"><HintPath>packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath></Reference></ItemGroup>
+  <ItemGroup><Compile Include="Global.asax.cs"/><Compile Include="App_Start\RouteConfig.cs"/><Compile Include="App_Start\FilterConfig.cs"/><Compile Include="App_Start\BundleConfig.cs"/><Compile Include="Models\Category.cs"/><Compile Include="Models\Product.cs"/><Compile Include="Models\Customer.cs"/><Compile Include="Models\Order.cs"/><Compile Include="Models\ViewModels.cs"/><Compile Include="Models\MyStoreContext.cs"/><Compile Include="Controllers\HomeController.cs"/><Compile Include="Controllers\AccountController.cs"/><Compile Include="Controllers\CartController.cs"/><Compile Include="Controllers\OrderController.cs"/></ItemGroup>
+  <ItemGroup><Content Include="Global.asax"/><Content Include="Web.config"/><Content Include="Views\Web.config"/><Content Include="Views\_ViewStart.cshtml"/><Content Include="Views\Shared\_CustomerLayout.cshtml"/><Content Include="Views\Home\Index.cshtml"/><Content Include="Views\Home\ProductList.cshtml"/><Content Include="Views\Home\ProductDetail.cshtml"/><Content Include="Views\Account\Register.cshtml"/><Content Include="Views\Account\Login.cshtml"/><Content Include="Views\Account\ProfileInfo.cshtml"/><Content Include="Views\Cart\Index.cshtml"/><Content Include="Views\Order\Checkout.cshtml"/><Content Include="Views\Order\OrderSuccess.cshtml"/><Content Include="Views\Order\OrderHistory.cshtml"/><Content Include="Content\site.css"/><Content Include="packages.config"/></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+      <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+        <PropertyGroup><ErrorText>This project references NuGet packages that are missing. Restore NuGet packages before building.</ErrorText></PropertyGroup>
+        <Error Condition="!Exists('packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll')" Text="$([System.String]::Format('$(ErrorText)'))" />
+      </Target>
+</Project>

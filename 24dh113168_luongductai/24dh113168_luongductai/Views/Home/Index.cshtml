@@ -1,0 +1,8 @@
+@model HomeProductVM
+@{ ViewBag.Title = "Trang chủ"; }
+<section class="hero mb-5"><div><p class="eyebrow">MỖI NGÀY MỘT HƯƠNG VỊ</p><h1>Thưởng thức điều<br/>bạn yêu thích.</h1><p>Cà phê, trà và những món đồ tiện ích dành cho bạn.</p>
+@using (Html.BeginForm("Index","Home",FormMethod.Get,new {@class="searchbar"})) { @Html.TextBox("searchTerm", Model.SearchTerm, new {@class="form-control", placeholder="Tìm sản phẩm..."}) <button class="btn btn-dark">Tìm kiếm</button> }</div><div class="hero-mark">TK<span>STORE</span></div></section>
+<div class="section-head"><div><p class="eyebrow">ĐƯỢC YÊU THÍCH</p><h2>Sản phẩm nổi bật</h2></div></div>
+<div class="row g-4 mb-5">@foreach(var p in Model.FeaturedProducts){<div class="col-6 col-md-4 col-lg-3"><div class="product-card"><a href="@Url.Action("ProductDetail",new{id=p.ProductId})"><img src="@p.ImageUrl" alt="@p.ProductName"/></a><div class="p-3"><small>@p.Category.CategoryName</small><h5>@Html.ActionLink(p.ProductName,"ProductDetail",new{id=p.ProductId},new {@class="product-title"})</h5><strong>@p.Price.ToString("N0") ₫</strong></div></div></div>}</div>
+<div class="section-head"><div><p class="eyebrow">KHÁM PHÁ THÊM</p><h2>Danh sách sản phẩm</h2></div></div>
+<div class="row g-4">@foreach(var p in Model.NewProducts){<div class="col-6 col-md-4 col-lg-3"><div class="product-card"><a href="@Url.Action("ProductDetail",new{id=p.ProductId})"><img src="@p.ImageUrl" alt="@p.ProductName"/></a><div class="p-3"><small>@p.Category.CategoryName</small><h5>@Html.ActionLink(p.ProductName,"ProductDetail",new{id=p.ProductId},new {@class="product-title"})</h5><strong>@p.Price.ToString("N0") ₫</strong></div></div></div>}</div>

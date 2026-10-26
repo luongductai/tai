@@ -1,0 +1,8 @@
+@model CheckoutVM
+@{ ViewBag.Title = "Thanh toán"; var cart=Session["Cart"] as System.Collections.Generic.List<CartItem>; }
+<h1 class="mb-4">Thanh toán</h1><div class="row g-4"><div class="col-md-7"><div class="form-panel wide">
+@using(Html.BeginForm()){ @Html.AntiForgeryToken() @Html.ValidationSummary(true,"",new {@class="text-danger"})
+<div class="mb-3">@Html.LabelFor(m=>m.ShippingAddress) @Html.TextBoxFor(m=>m.ShippingAddress,new {@class="form-control"}) @Html.ValidationMessageFor(m=>m.ShippingAddress,"",new {@class="text-danger"})</div>
+<div class="mb-3">@Html.LabelFor(m=>m.DeliveryMethod) @Html.DropDownListFor(m=>m.DeliveryMethod,new SelectList(new[]{"Giao hàng tiêu chuẩn","Giao hàng nhanh"}),new {@class="form-select"})</div>
+<div class="mb-3">@Html.LabelFor(m=>m.PaymentMethod) @Html.DropDownListFor(m=>m.PaymentMethod,new SelectList(new[]{"COD","Chuyển khoản"}),new {@class="form-select"})</div>
+<button class="btn btn-dark btn-lg">Đặt hàng</button> }</div></div><div class="col-md-5"><div class="summary-card"><h4>Đơn hàng của bạn</h4>@if(cart!=null){foreach(var i in cart){<div class="d-flex justify-content-between py-2"><span>@i.ProductName × @i.Quantity</span><strong>@i.TotalPrice.ToString("N0") ₫</strong></div>}<hr/><h4 class="text-end">@cart.Sum(i=>i.TotalPrice).ToString("N0") ₫</h4>}</div></div></div>

@@ -1,0 +1,10 @@
+@model Customer
+@{ ViewBag.Title = "Thông tin tài khoản"; }
+<div class="form-panel wide"><h1>Thông tin tài khoản</h1>@if(ViewBag.Message!=null){<div class="alert alert-success">@ViewBag.Message</div>}
+@using(Html.BeginForm()){ @Html.AntiForgeryToken() @Html.HiddenFor(m=>m.CustomerId) @Html.HiddenFor(m=>m.Username)
+<div class="mb-3"><label class="form-label">Tên đăng nhập</label><input class="form-control" value="@Model.Username" readonly/></div>
+<div class="mb-3">@Html.LabelFor(m=>m.FullName) @Html.TextBoxFor(m=>m.FullName,new {@class="form-control"})</div>
+<div class="mb-3">@Html.LabelFor(m=>m.Phone) @Html.TextBoxFor(m=>m.Phone,new {@class="form-control"})</div>
+<div class="mb-3">@Html.LabelFor(m=>m.Email) @Html.TextBoxFor(m=>m.Email,new {@class="form-control"})</div>
+<div class="mb-3">@Html.LabelFor(m=>m.Address) @Html.TextBoxFor(m=>m.Address,new {@class="form-control"})</div>
+<button class="btn btn-dark">Cập nhật</button> }</div>

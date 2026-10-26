@@ -1,0 +1,1 @@
+<%@ Application Codebehind="Global.asax.cs" Inherits="ThanhKhoi_25DH230053.MvcApplication" Language="C#" %>

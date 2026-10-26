@@ -1,0 +1,4 @@
+@model IEnumerable<Order>
+@{ ViewBag.Title = "Lịch sử mua hàng"; }
+<h1 class="mb-4">Lịch sử mua hàng</h1>
+@if(!Model.Any()){<div class="empty-state">Bạn chưa có đơn hàng nào.</div>}else{<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Trạng thái</th><th>Thanh toán</th><th>Tổng tiền</th></tr></thead><tbody>@foreach(var o in Model){<tr><td>#@o.OrderId</td><td>@o.OrderDate.ToString("dd/MM/yyyy HH:mm")</td><td>@o.Status</td><td>@o.PaymentMethod</td><td>@o.TotalAmount.ToString("N0") ₫</td></tr>}</tbody></table></div>}
